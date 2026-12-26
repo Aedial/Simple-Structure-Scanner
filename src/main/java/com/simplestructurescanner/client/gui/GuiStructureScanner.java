@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
@@ -298,13 +299,31 @@ public class GuiStructureScanner extends GuiScreen {
         if (lootWindow != null && lootWindow.handleKey(keyCode)) return;
         if (entitiesWindow != null && entitiesWindow.handleKey(keyCode)) return;
 
+        if (filterField.textboxKeyTyped(typedChar, keyCode)) return;
         if (keyCode == Keyboard.KEY_ESCAPE) {
-            closeScreen();
+            if (filterField.isFocused()) {
+                filterField.setFocused(false);
+            } else {
+                closeScreen();
+            }
+
             return;
         }
 
-        if (filterField.textboxKeyTyped(typedChar, keyCode)) return;
         if (listWidget.handleKey(keyCode)) return;
+
+        boolean modalOpen = (confirmDialog != null && confirmDialog.isVisible())
+            || (previewWindow != null && previewWindow.isVisible())
+            || (blocksWindow != null && blocksWindow.isVisible())
+            || (lootWindow != null && lootWindow.isVisible())
+            || (entitiesWindow != null && entitiesWindow.isVisible());
+        boolean searchCharacter = ChatAllowedCharacters.isAllowedCharacter(typedChar)
+            && !isKeyComboCtrlA(keyCode) && !isKeyComboCtrlC(keyCode) && !isKeyComboCtrlX(keyCode);
+        if (SimpleStructureScannerConfig.client.filterAutoFocus && !filterField.isFocused() && !modalOpen
+            && (searchCharacter || isKeyComboCtrlV(keyCode))) {
+            filterField.setFocused(true);
+            if (filterField.textboxKeyTyped(typedChar, keyCode)) return;
+        }
 
         super.keyTyped(typedChar, keyCode);
     }

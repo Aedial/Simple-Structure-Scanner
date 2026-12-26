@@ -459,6 +459,10 @@ public final class SimpleStructureScannerConfig {
         @Config.LangKey("config.structurescanner.client.enableSearch")
         public boolean enableSearch = true;
 
+        @Config.LangKey("config.structurescanner.client.filterAutoFocus")
+        @Config.Comment("Automatically focus the structure filter when typing or pasting.")
+        public boolean filterAutoFocus = true;
+
         @Config.LangKey("config.structurescanner.client.showBlocks")
         public boolean showBlocks = true;
 

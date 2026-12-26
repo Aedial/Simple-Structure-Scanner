@@ -88,6 +88,7 @@ To remove a stage-qualified entry, use the same prefix as the file syntax, for e
 ### Configs:
 - enableSearch: Client-side toggle to enable or disable structure search functionality.
 - enableSearch: Server-side toggle to enable or disable structure search functionality. Search requests will only be processed if this is enabled on the server.
+- filterAutoFocus: Focus the structure filter when typing or pasting, unless a modal is open (enabled by default).
 - whitelist/blacklist: Configure which structures are allowed/disallowed for searching. Whitelist takes priority over blacklist. Partial matches are supported (e.g., `village` matches all structures with "village" in their ID or `minecraft` matches all structures from the Minecraft namespace). To avoid matching too broadly, keep the `:` separator for namespace matching (e.g., `pillar:`). Add `;radius` to make the entry local, which stops being enforced if the player is within a certain radius of the structure (e.g., `minecraft:;100` only blocks vanilla structures until within 100 blocks).
 - showBlocks: Show blocks that are part of the structure in the details panel of the main GUI.
 - showEntities: Show entities that are part of the structure in the details panel of the main GUI.
